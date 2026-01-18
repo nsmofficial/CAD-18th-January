@@ -1,0 +1,20 @@
+---
+import { Image } from "astro:assets";
+import logoLight from "@images/YantriX Lightt.png";
+import logoDark from "@images/Yantrix Darkk.png";
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<Image
+  src={logoLight}
+  alt="YantriX Logo"
+  class:list={["block dark:hidden", className]}
+  {...rest}
+/>
+<Image
+  src={logoDark}
+  alt="YantriX Logo"
+  class:list={["hidden dark:block", className]}
+  {...rest}
+/>

@@ -1,0 +1,156 @@
+---
+// Import the necessary components
+import MainLayout from "@/layouts/MainLayout.astro";
+import HeroSection from "@components/sections/landing/HeroSection.astro";
+
+import ClientsSection from "@components/sections/landing/ClientsSection.astro";
+import FeaturesNavs from "@components/sections/features/FeaturesNavs.astro";
+import TestimonialsSection from "@components/sections/testimonials/TestimonialsSection.astro";
+import heroImage from "@images/home-image.png";
+import construction from "@images/rapid.jpeg";
+import tools from "@images/precision.jpeg";
+import dashboard from "@images/intelligent.jpeg";
+import { partnersData } from "@/data_files/constants";
+import TestimonialsSectionAlt from "@components/sections/testimonials/TestimonialsSectionAlt.astro";
+
+
+
+
+
+
+const testimonials = [
+  // First testimonial data
+  {
+    content:
+      " \"Veloris Engineering provided critical structural validation for our roof-mounted solar arrays. Their FEA simulations for high-velocity wind loads allowed us to optimize material usage by 15% without compromising safety. It is refreshing to work with a team that prioritizes physics over guesswork.\" ",
+    author: "Arjun Mehta",
+    role: "CTO | SolarGrid Solutions",
+    avatarSrc:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80",
+    avatarAlt: "Image Description",
+  },
+  // Second testimonial data
+  {
+    content:
+      " \"As a product lead, I need enclosures that aren't just sleek, but thermally sound. Veloris's CFD analysis for our fanless 5G gateway was a game-changer. They identified internal heat sinks that prevented critical throttling issues before we even went to tooling.\" ",
+    author: "Sarah Chen",
+    role: "Lead Hardware Engineer | AeroIoT",
+    avatarSrc:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1376&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80",
+    avatarAlt: "Image Description",
+  },
+  // Third testimonial data
+  {
+    content:
+      " \"Integrating complex ROS2 navigation into our heavy-payload platforms was a major hurdle until we partnered with Veloris. Their mechatronic integration is world-class; they delivered a functional, intelligent control system that exceeded our performance specs.\" ",
+    author: "David Strauss",
+    role: "Head of R&D | Autonomous Dynamics",
+    avatarSrc:
+      "https://images.unsplash.com/photo-1474176857210-7287d38d27c6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80",
+    avatarAlt: "Image Description",
+  },
+];
+---
+
+<MainLayout>
+
+
+<!--  -->
+  <HeroSection
+    title=`Accelerate Your R&D with <span
+        class="text-yellow-500 dark:text-yellow-400">YantriX</span>`
+    subTitle="End-to-end product development. From initial DFM analysis to the final deployment of intelligent robotic systems."
+    primaryBtn="Our Services"
+    primaryBtnURL="/services"
+    secondaryBtn="Contact Us"
+    secondaryBtnURL="/contact"
+
+    src={heroImage}
+    alt="Stack of ScrewFast product boxes containing assorted hardware tools"
+  />
+
+  <ClientsSection
+    title="Powered by Industry-Standard Technology"
+    subTitle="Utilizing the world’s most advanced engineering suites to ensure precision, reliability, and safety in every project."
+    partners={partnersData}
+  />
+
+
+
+  <FeaturesNavs
+    title=`Adapt <span class="text-yellow-500 dark:text-yellow-400">YantriX</span>'s end-to-end solutions to your specific project constraints.`
+    tabs={[
+      {
+        heading: "Advanced Simulation (FEA & CFD)",
+        content:
+          "We don't just design for looks; we engineer for structural integrity, thermal management, and fluid dynamics. We validate performance before fabrication using high-fidelity FEA and CFD simulations.",
+        svg: "tools",
+        src: construction,
+        alt: "Yellow and black heavy equipment on brown grass field",
+        first: true,
+      },
+      {
+        heading: "Precision Mechanical Architecture (CAD)",
+        content:
+          "Concept-to-production modeling. We implement equation-driven parametric CAD and Design for Manufacturing (DFM) to ensure production-ready assets.",
+        svg: "dashboard",
+        src: tools,
+        alt: "A screenshot or graphic representation of the intuitive dashboard",
+        second: true,
+      },
+      {
+        heading: "Intelligent Control Systems (Robotics)",
+        content:
+          "Hardware is useless without a brain. We implement custom PCBs, ROS 2 navigation stacks, and AI vision models (YOLOv8)",
+        svg: "house",
+        src: dashboard,
+        alt: "Gray metal building frame near tower crane during daytime",
+      },
+    ]}
+  />
+
+  <TestimonialsSection
+    title="Accelerate Your R&D Cycle"
+    subTitle="From concept to functional prototype. YantriX reduces development time by integrating mechanical design with intelligent control logic under one roof."
+    ;
+    testimonials={[
+      {
+        content:
+          "YantriX handled the mechanical architecture of our teleoperated arm seamlessly. Their ability to design for manufacturing (DFM) saved us significant assembly time when we built the unit in the USA.",
+        author: "Confidential Client",
+        role: "Robotics Start Up Founder, USA",
+        avatarSrc:
+          "https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?q=80&w=1453&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80",
+      },
+    ]}
+    statistics={[
+      {
+        count: "30%",
+        description:
+          "Average Reduction in BOM Cost",
+      },
+      {
+        count: "2x",
+        description:
+          "Faster Iteration Cycles",
+      },
+      {
+        count: "100%",
+        description:
+          "Delivery On-Time",
+      },
+      {
+        count: "ROS 2",
+        description: "Standards Compliant Designs",
+      },
+    ]}
+  />
+
+
+
+
+  <TestimonialsSectionAlt
+    title="What Our Customers Say"
+    testimonials={testimonials}
+  />
+</MainLayout>
